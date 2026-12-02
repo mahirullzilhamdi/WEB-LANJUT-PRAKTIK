@@ -1,13 +1,21 @@
 <?php
 
 use App\Http\Controllers\produkController;
+
+
 use Illuminate\Support\Facades\Route;
+
 // TUGAS 2 ELERNING
 use App\Http\Controllers\MahasiswaController;
+
 //BAB 6
 use App\Http\Controllers\KaryawanController;
+
 //TUGAS 3
 use App\Http\Controllers\ProfilController;
+
+//RESPONSI 1
+use App\Http\Controllers\RestoranController;
 
 /////////////////////////////////////////////////////////////////////////////////////////
 
@@ -69,3 +77,6 @@ Route::get('/pegawai', [KaryawanController::class, 'index']);
 
 //TUGAS 3
 Route::get('/profil', [ProfilController::class, 'index']);
+
+// TUGAS RESTORAN
+Route::get('/restoran', [RestoranController::class, 'index']);
