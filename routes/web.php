@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 // TUGAS 2 ELERNING
 use App\Http\Controllers\MahasiswaController;
 
-//BAB 6
+//BAB 6 dan BAB 8
 use App\Http\Controllers\KaryawanController;
 
 //TUGAS 3
@@ -16,6 +16,7 @@ use App\Http\Controllers\ProfilController;
 
 //RESPONSI 1
 use App\Http\Controllers\RestoranController;
+
 
 /////////////////////////////////////////////////////////////////////////////////////////
 
@@ -78,5 +79,8 @@ Route::get('/pegawai', [KaryawanController::class, 'index']);
 //TUGAS 3
 Route::get('/profil', [ProfilController::class, 'index']);
 
-// TUGAS RESTORAN
+// RESPONSI 1
 Route::get('/restoran', [RestoranController::class, 'index']);
+
+//BAB 8
+Route::resource('karyawan', KaryawanController::class);

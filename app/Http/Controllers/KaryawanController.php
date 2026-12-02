@@ -2,71 +2,84 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KaryawanModel;
 use Illuminate\Http\Request;
 
 class KaryawanController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    
+    // Menampilkan daftar karyawan
     public function index()
     {
-    $nama = 'Garangan Jinak';
-    $makanan = ['Sayur-sayuran', 'Buah-buahan', 'Gorengan'];
+        $karyawan = KaryawanModel::latest()->paginate(5);
 
-    return view('v_biodata', [
-        'nama' => $nama,
-        'makanan' => $makanan
-        ]);
+        return view('karyawan.index', compact('karyawan'))
+            ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
-
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Menampilkan form tambah karyawan
     public function create()
     {
-        //
+        return view('karyawan.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Menyimpan data karyawan
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nama' => 'required',
+            'tmp_lahir' => 'required',
+            'tgl_lahir' => 'required|date',
+            'alamat' => 'required',
+            'no_hp' => 'required',
+        ]);
+
+        KaryawanModel::create($validated);
+
+        return redirect()->route('karyawan.index')
+            ->with('success', 'Karyawan Success Ditambahkan');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    // Menampilkan detail karyawan
+    public function show($id)
     {
-        //
+        $karyawan = KaryawanModel::findOrFail($id);
+
+        return view('karyawan.detail', compact('karyawan'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    // Menampilkan form edit karyawan
+    public function edit($id)
     {
-        //
+        $karyawan = KaryawanModel::findOrFail($id);
+
+        return view('karyawan.edit', compact('karyawan'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    // Memperbarui data karyawan
+    public function update(Request $request, $id)
     {
-        //
+        $validated = $request->validate([
+            'nama' => 'required',
+            'tmp_lahir' => 'required',
+            'tgl_lahir' => 'required|date',
+            'alamat' => 'required',
+            'no_hp' => 'required',
+        ]);
+
+        $karyawan = KaryawanModel::findOrFail($id);
+        $karyawan->update($validated);
+
+        return redirect()->route('karyawan.index')
+            ->with('success', 'Karyawan Success Diupdate');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    // Menghapus data karyawan
+    public function destroy($id)
     {
-        //
+        $karyawan = KaryawanModel::findOrFail($id);
+        $karyawan->delete();
+
+        return redirect()->route('karyawan.index')
+            ->with('success', 'Karyawan Berhasil Dihapus');
     }
 }
